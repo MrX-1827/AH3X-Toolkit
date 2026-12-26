@@ -1,8 +1,8 @@
-# Building AH3X Toolkit 3.02 / ビルド方法
+# Building AH3X Toolkit 3.10 / ビルド方法
 
-Download the **AH3X_Toolkit_3.02_Source.zip** asset from [Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases). Extract it and run the following commands from the folder containing the build scripts. The automatically generated GitHub source archives contain the repository files.
+Download the **AH3X_Toolkit_3.10_Source.zip** asset from [Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases). Extract it and run the following commands from the folder containing the build scripts. The automatically generated GitHub source archives contain the repository files.
 
-[Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases) で **AH3X_Toolkit_3.02_Source.zip** を選びます。展開してビルドスクリプトがあるフォルダーで実行してください。GitHubが自動生成する「Source code」にはリポジトリ上のファイルが入っています。
+[Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases) で **AH3X_Toolkit_3.10_Source.zip** を選びます。展開してビルドスクリプトがあるフォルダーで実行してください。GitHubが自動生成する「Source code」にはリポジトリ上のファイルが入っています。
 
 ## Windows / MSYS2 MINGW32
 
@@ -34,26 +34,37 @@ The output is `build/normal/d3d9.dll` for Windows x86. The build script checks t
 ### Reference DLL SHA-256
 
 ```text
-36dfdf98e2b903d8e6004a3208445ab24c15e6b6252f015088bbc1b76dbc98c0
+afad29b1fc7c24eceff67bdcd27084ce091bd7a3b2a82e60d81e6e6c20c46b64
 ```
 
-## Optional checks / 任意の検証
+## Release checks / 配布版の検査
 
-Use your own compatible game and Angel files. The test suite uses Python 3, pefile, Capstone, Unicorn, a host C compiler and GNU binutils. Some tests check specific reference file hashes. See `CHECKS.txt` in the Source ZIP for results. Optional log-based cases require matching local fixtures. A build alone requires no game or Angel files.
+Linux x86-64, Python 3.11+, GCC, GNU binutils (nm, objdump), pefile, unicorn and capstone. Supply your own local game and Angel samples. These checks use partial emulation and simulated inputs. No Windows process or online match is launched.
 
-検証時は対応するゲーム本体とAngelを各自で用意してください。一部の試験は参照ファイルのハッシュを確認します。過去ログを使う任意の試験は、対象ログを用意した場合のみ実行できます。ビルドだけならゲーム本体・Angel・ログは不要です。
+Linux x86-64でPython 3.11以降、GCC、GNU binutils、pefile、unicorn、capstoneを用意してください。ゲーム本体とAngelは別途手元の検体を指定します。ゲームの直接起動や実通信を伴わない部分エミュレーションです。
 
 ```sh
-python3 -m pip install pefile capstone unicorn
-dll=build/normal/d3d9.dll
-game=/path/to/AALib.exe
-angel=/path/to/dinput8.dll
-python3 -B run_release_tests.py "$dll" "$angel" "$game" --out checks
-python3 -B run_rc4_checks.py "$dll" "$angel" "$game" extra-checks
-for test in side_cases p2final shortcut_local shortcut_r9_local shortcut_19m
-do
-    python3 -B "tests/$test.py" "$dll" "$angel" "$game"
+python3 -m pip install pefile unicorn capstone
+python3 -B run_release_tests.py build/normal/d3d9.dll /path/to/dinput8.dll /path/to/AALib.exe --out checks --jobs 2
+```
+
+The optional `--logs` argument takes the historical test directory. After editing `tests/roster.json`, regenerate `source/dll/src/h11_roster.h` with the first command below. The second command checks the result. The header is included in the source archive.
+
+過去の検証ログを使う場合は `--logs` に保存先を指定してください。技データ `tests/roster.json` の編集後は、1行目でヘッダーを再生成し、2行目で一致を確認します。生成済みのヘッダーは同梱しています。
+
+```sh
+python3 tools/roster_header.py --write
+python3 tools/roster_header.py
+```
+
+### Additional Custom playback checks / カスタム再生の追加検査
+
+Each case compares button presses with and without hitstop. Cases 0–2 also check held inputs and button combinations. Cases 1 and 2 simulate leaving standby Training during hitstop.
+
+各ケースでヒットストップの有無による押下位置の違いを検査します。0～2では長押しと同時押しも確認します。1と2ではヒットストップ中に待受トレーニングが終了した場合も検査します。
+
+```sh
+for i in 0 1 2 3 4 5; do
+  python3 -B tests/custom_sequences.py build/normal/d3d9.dll /path/to/dinput8.dll /path/to/AALib.exe "$i" || exit 1
 done
-python3 -B tests/start_branch_local.py "$game"
-python3 -B tests/start_fix_local.py "$dll" "$game"
 ```
