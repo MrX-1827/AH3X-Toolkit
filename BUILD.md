@@ -1,8 +1,8 @@
-# Building AH3X Toolkit 3.10 / ビルド方法
+# Building AH3X Toolkit 3.11 / ビルド方法
 
-Download the **AH3X_Toolkit_3.10_Source.zip** asset from [Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases). Extract it and run the following commands from the folder containing the build scripts. The automatically generated GitHub source archives contain the repository files.
+Download the **AH3X_Toolkit_3.11_Source.zip** asset from [Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases). Extract it and run the following commands from the folder containing the build scripts. The automatically generated GitHub source archives contain the repository files.
 
-[Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases) で **AH3X_Toolkit_3.10_Source.zip** を選びます。展開してビルドスクリプトがあるフォルダーで実行してください。GitHubが自動生成する「Source code」にはリポジトリ上のファイルが入っています。
+[Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases) で **AH3X_Toolkit_3.11_Source.zip** を選びます。展開してビルドスクリプトがあるフォルダーで実行してください。GitHubが自動生成する「Source code」にはリポジトリ上のファイルが入っています。
 
 ## Windows / MSYS2 MINGW32
 
@@ -34,7 +34,7 @@ The output is `build/normal/d3d9.dll` for Windows x86. The build script checks t
 ### Reference DLL SHA-256
 
 ```text
-afad29b1fc7c24eceff67bdcd27084ce091bd7a3b2a82e60d81e6e6c20c46b64
+cf7a837bb6578f195b95010c7303770369eae44e9e4ebbe6fc753d9b5ca8e51a
 ```
 
 ## Release checks / 配布版の検査
