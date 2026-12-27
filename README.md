@@ -6,7 +6,7 @@
 
 AH3X Toolkit is a training and match analysis mod for the Windows Steam version of *Arcana Heart 3 LOVEMAX SIXSTARS!!!!!! XTEND*. Review inputs and frame data in Training and Replay Theater, and practice specific match situations as often as you like.
 
-[Download (Releases)](https://github.com/MrX-1827/AH3X-Toolkit/releases) · [Installation](#installation) · [Reversal](#reversal)
+[Download (Releases)](https://github.com/MrX-1827/AH3X-Toolkit/releases) · [Installation](#installation) · [Characters and Arcana](#changing-characters-and-arcana) · [Reversal](#reversal)
 
 ## Features
 
@@ -19,6 +19,7 @@ You can use AH3X Toolkit with Angel. If both tools provide the same feature, suc
 | **KEY DISPLAY** | Shows your inputs and how long you held each one, in frames, on the side you control. Enable both sides to keep the history visible when you switch to the dummy. |
 | **HITSTUN GAUGE / FRAME VIEWER** | Check stun and recovery, move startup and active frames, and cancel windows during tech recovery. |
 | **SLOW PLAYBACK** | Choose from five speeds between 50% and 90%. If you tap START or a shortcut for resetting positions, switching control, or recording or playing back dummy actions on a skipped frame, the input carries over to the next active frame. |
+| **[Characters and Arcana](#changing-characters-and-arcana)** | Change the character or Arcana on either side from **TRAINING SETTINGS** and restart on the same stage. |
 | **[Reversal](#reversal)** | Choose a move with **List** or record up to 300 frames with **Custom**. The dummy attempts the action after a hit, block, tech or wake-up, when the move is available. |
 | **Manual dummy control** | In offline Training, **Opponent's Actions** shows **1P Controller** or **2P Controller**, whichever you aren’t using. You can also use a keyboard. |
 | **Extended dummy recording** | Extends the standard dummy recording limit from 10 seconds to 30 seconds. |
@@ -68,16 +69,28 @@ You can use AH3X Toolkit with Angel. If both tools provide the same feature, suc
 
 Your settings are saved automatically in `AH3X_Overlay.ini`. You can change the display language at the bottom of the **TRAINING** tab. Choose **Follow Game** to use the game’s language setting.
 
+### Changing characters and Arcana
+
+You can change your character, the dummy’s character, or either side’s Arcana without returning to Character Select. This works in offline Training and while waiting for a Ranked Match or Player Match.
+
+1. Pause the game and go to page **4/4** of **TRAINING SETTINGS**. From the first page, you can go back one page to reach it.
+2. Press Up or Down to highlight **Player Character**, **Player Arcana**, **Opponent Character** or **Opponent Arcana**. Press Left or Right to change the selection. Changes appear in gold.
+3. Confirm **Restart** to apply the changes. Training resumes automatically on the same stage after a short loading screen.
+
+**Restart clears your Reversal list selection and Custom recording and sets Reversal to No.** To keep the current setup, choose **Close** or press Cancel. Both resume Training and discard the pending changes.
+
+If you see only three pages, switch control back to your own character, stop any recording or playback, and check that the dummy is not assigned to a second controller.
+
 ### Reversal
 
-Open **TRAINING SETTINGS** on page **2/3**. Highlight **Reversal** and press Left or Right to choose **No**, **List** or **Custom**.
+Open **TRAINING SETTINGS** on the **second page**. Highlight **Reversal** and press Left or Right to choose **No**, **List** or **Custom**.
 
 #### Choose a move
 
 1. Set **Reversal** to **List** and confirm **List Selection**.
 2. Press **LB/RB** to switch between **Normal**, **Special**, **Super** and **Arcana**. On a keyboard, use the page controls shown on screen.
 3. Press Up or Down to select a move and confirm. Some moves have a separate tab for follow-ups. Choose each step in order. Cancel goes back one level.
-4. Close Training Settings and try the setup. If you change the dummy’s character or Arcana, select the move again.
+4. Close Training Settings and try the setup. After applying a character or Arcana change, set Reversal to List and select a move again.
 
 **To change a saved selection**, highlight **List Selection** and press Left or Right until **Confirm to Select** appears. Then confirm to reopen the list.
 
@@ -123,7 +136,7 @@ The Japanese GUI uses M+ BITMAP FONTS (Copyright 2002–2005 COZ). See the [font
 
 WindowsのSteam版『アルカナハート3 LOVEMAX SIXSTARS!!!!!! XTEND』向けの練習・対戦分析MODです。トレーニングとリプレイシアターで、入力やフレームを確認し、気になった対戦場面を繰り返し練習できます。
 
-[ダウンロード（Releases）](https://github.com/MrX-1827/AH3X-Toolkit/releases) · [導入方法](#導入方法) · [リバーサルの設定](#リバーサルの設定)
+[ダウンロード（Releases）](https://github.com/MrX-1827/AH3X-Toolkit/releases) · [導入方法](#導入方法) · [キャラクターとアルカナの変更](#キャラクターとアルカナの変更) · [リバーサルの設定](#リバーサルの設定)
 
 ## 主な機能
 
@@ -136,6 +149,7 @@ Angelと併用できます。トレーニングのスロー再生など、両方
 |**入力履歴**|操作中のキャラクター側に方向やボタンの入力と持続フレーム数を表示します。ダミー操作に切り替えても履歴を見たい場合は、両側を表示してください。|
 |**受け身ゲージ**/**フレームビューワー**|硬直、技の発生・持続、受け身中のキャンセル可能区間などを確認できます。|
 |**スロー再生**|50～90％の5段階から選べます。間引かれたフレームでのSTART、位置リセット、操作切替、通常記録・再生の短押しは次のフレームで補います。|
+|**[キャラクターとアルカナの変更](#キャラクターとアルカナの変更)**|TRAINING SETTINGSから自分と相手のキャラクター・アルカナを変更し、同じステージで練習を再開できます。|
 |**[リバーサル](#リバーサルの設定)**|「リスト」で技を選ぶか、「カスタム」で最大300フレームの操作を記録できます。被弾、ガード、受け身、起き上がりの後など、選んだ行動が可能なタイミングでダミーが反撃します。|
 |**別のコントローラーでダミーを操作**|オフライントレーニングモード専用です。「相手の動作」に、自分が使っていない方の「1Pコントローラー」または「2Pコントローラー」が表示されます。キーボードでも使えます。|
 |**通常ダミー記録時間延長**|標準では10秒間しか記録できないトレーニングダミーの操作を、30秒間記録できるように延長しました。|
@@ -178,23 +192,35 @@ Angelと併用できます。トレーニングのスロー再生など、両方
 
 ## 導入方法
 
-1. [Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases) から最新版のzipファイルをダウンロードし、展開します。
+1. [Releases](https://github.com/MrX-1827/AH3X-Toolkit/releases) から最新版のDLL配布用ZIP（`AH3X_Toolkit_X.XX.zip`）をダウンロードし、展開します。
 2. ゲームを終了し、ZIP直下の `d3d9.dll` を、ゲームの `AALib.exe` と同じフォルダーにコピーします。同じ名前のDLLがある場合は、上書き前に退避してください。
 3. ゲームを起動します。ゲーム画面内にAH3X Toolkitのウィンドウが出現していれば導入完了です。
 4. 設定画面の左上の三角ボタンで展開・折りたたみができます。
 
 設定は `AH3X_Overlay.ini` に自動保存されます。表示言語は **TRAINING** タブの最下部で変更できます。**ゲーム準拠** を選ぶと、ゲーム側の言語設定に従います。
 
+### キャラクターとアルカナの変更
+
+キャラクターセレクト画面に戻らずに、自分と相手のキャラクター・アルカナを個別に変更できます。オフラインのトレーニングと、ランクマッチ・プレイヤーマッチの待受トレーニングで使えます。
+
+1. ポーズをかけ、**TRAINING SETTINGS** の **4/4** ページを開きます。1ページ目から前のページに戻ると、直接開けます。
+2. 上下で「自分のキャラクター」「自分のアルカナ」「相手のキャラクター」「相手のアルカナ」から項目を選び、左右で変更します。変更した項目の値は金色で表示されます。
+3. 「リスタート」で決定すると、変更が反映されます。短い読み込みの後、同じステージで自動的に練習が再開します。
+
+**「リスタート」を実行すると、リバーサルは「しない」に戻り、リストの選択内容とカスタム記録が消去されます。** 今の設定を残す場合は「閉じる」を選ぶか、キャンセルボタンを押してください。変更を破棄して練習を再開します。
+
+3ページしか表示されない場合は、操作を自分のキャラクターに戻し、記録・再生を終了してください。「相手の動作」で別のコントローラーを選択していないかも確認してください。
+
 ### リバーサルの設定
 
-**TRAINING SETTINGS** の **2/3** ページで「リバーサル」にカーソルを合わせ、左右で「しない」「リスト」「カスタム」を切り替えます。
+**TRAINING SETTINGS** の **2ページ目**で「リバーサル」にカーソルを合わせ、左右で「しない」「リスト」「カスタム」を切り替えます。
 
 #### 技をリストから選ぶ
 
 1. 「リバーサル」を「リスト」にして、「リスト選択」で決定します。
 2. **LB・RB** で「通常技」「必殺技」「超必殺技」「アルカナ技」のタブを切り替えます。キーボードでは画面に表示されるページ切り替えキーを使います。
 3. 上下で技を選んで決定します。派生専用のタブがある場合は初段から順に選びます。キャンセルで一つ前に戻れます。
-4. 設定画面を閉じて練習を始めます。ダミーのキャラクターやアルカナを変更した場合は、技を選び直してください。
+4. 設定画面を閉じて練習を始めます。キャラクターやアルカナの変更を反映した後は、もう一度「リスト」に設定して技を選んでください。
 
 **技を選び直すとき**は「リスト選択」にカーソルを合わせ、左右を押して技名を「決定ボタンで選択」に切り替えます。決定するとリストが開きます。
 
